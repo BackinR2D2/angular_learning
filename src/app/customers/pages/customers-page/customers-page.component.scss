@@ -1,0 +1,45 @@
+:host {
+  display: block;
+}
+
+section {
+  display: grid;
+  gap: 24px;
+}
+
+header {
+  display: grid;
+  gap: 6px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+header p {
+  color: #667085;
+}
+
+div {
+  display: grid;
+  gap: 12px;
+}
+
+article {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid #dde1e7;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+article h2 {
+  font-size: 18px;
+}
+
+article p {
+  color: #596274;
+}

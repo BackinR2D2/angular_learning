@@ -1,0 +1,17 @@
+<article>
+    <h2>{{ customer().name }}</h2>
+    <p>{{ customer().company }}</p>
+    <p>{{ customer().email }}</p>
+    <p>Status: {{ customer().status }}</p>
+    <p>Created at: {{ customer().createdAt }}</p>
+
+    <button type="button" (click)="toggleStatus()">
+        @if (customer().status === 'active') {
+            Deactivate
+        } @else {
+            Activate
+        }
+    </button>
+    <br>
+    <a [routerLink]="['/customers', customer().id]" style="margin-top: 8px;">View</a>
+</article>

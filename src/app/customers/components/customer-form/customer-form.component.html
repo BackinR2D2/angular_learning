@@ -1,0 +1,39 @@
+<form (ngSubmit)="onSubmit()" [formGroup]="customerForm">
+    <label>
+        Name
+        <input type="text" formControlName="name">
+    </label>
+
+    @if(name.invalid && name.touched) {
+        <p>Name is required and must have at least 2 chars.</p>
+    }
+
+    <label>
+        Email
+        <input type="text" formControlName="email">
+    </label>
+
+    @if(email.invalid && email.touched) {
+        <p>Enter a valid email address</p>
+    }
+
+    <label>
+        Company
+        <input type="text" formControlName="company">
+    </label>
+
+    @if(company.invalid && company.touched) {
+        <p>Company must be valid</p>
+    }
+
+    <label>
+        Status
+        <select name="status" id="status" formControlName="status">
+            <option value="lead">Lead</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+        </select>
+    </label>
+
+    <button type="submit">Submit</button>
+</form>

@@ -1,0 +1,74 @@
+<!-- <section>
+    <header>
+      <h1>Customers</h1>
+      <p>Manage customer accounts and relationships.</p>
+    </header>
+  
+    <div>
+        @for (item of customers(); track item.id) {
+          <app-customer-card [customer]="item" (statusChanged)="updateCustomerStatus($event)"></app-customer-card>
+        }
+    </div>
+</section> -->
+
+<!-- @for (customer of customers; track customer.id) {
+        <article>
+          <h2>{{ customer.name }}</h2>
+          <p>{{ customer.company }}</p>
+          <p>{{ customer.email }}</p>
+          <p>Status: {{ customer.status }}</p>
+          <p>Created at: {{ customer.createdAt }}</p>
+        </article>
+} -->
+
+      <section>
+        <h1>Create new customer</h1>
+        <button (click)="redirectToNewCustomerPage()" type="button">Create</button>
+      </section>
+      <br>
+      <section> 
+        <header>
+          <h1>Customers</h1>
+          <p>
+            Showing {{ filteredCount() }} of {{ totalCustomers() }} customers.
+          </p>
+
+          <div class="searchCustomersFormContainer">
+            <!-- <input type="search" [value]="searchInp()" (input)="handleSearchCustomer($event.target.value)"> -->
+            <input
+              type="search"
+              placeholder="Search customers"
+              [value]="searchTerm()"
+              (input)="setSearchTerm($any($event.target).value)"
+            />
+          </div>
+        </header>
+      
+        <!-- <div>
+          <button type="button" (click)="setStatusFilter('all')">All</button>
+          <button type="button" (click)="setStatusFilter('active')">Active</button>
+          <button type="button" (click)="setStatusFilter('lead')">Lead</button>
+          <button type="button" (click)="setStatusFilter('inactive')">Inactive</button>
+        </div> -->
+
+        <div>
+          <select [value]="selectedStatus()" (change)="setStatusFilter($event.target)">
+            @for (item of statuses; track item) {
+              <option value={{item}}>{{item}}</option>
+            }
+          </select>
+        </div>
+      
+        <div>
+          @if (!loading() && !error()) {
+            <div>
+              @for (customer of filteredCustomers(); track customer.id) {
+                <app-customer-card
+                  [customer]="customer"
+                  (statusChanged)="updateCustomerStatus($event)"
+                />
+              }
+            </div>
+          }
+        </div>
+      </section>
