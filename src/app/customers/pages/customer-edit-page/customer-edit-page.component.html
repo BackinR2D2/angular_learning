@@ -1,0 +1,22 @@
+<a routerLink="/customers">Back to customers</a>
+
+@if (customer$ | async; as customer) {
+  <section>
+    <h1>Edit {{ customer.name }}</h1>
+
+    @if (saving()) {
+      <p>Saving customer...</p>
+    }
+
+    @if (error()) {
+      <p>{{ error() }}</p>
+    }
+
+    <app-customer-form
+      [initialValue]="customer"
+      (saved)="saveCustomer($event)"
+    />
+  </section>
+} @else {
+  <p>Loading customer...</p>
+}

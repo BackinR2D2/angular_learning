@@ -10,7 +10,7 @@ import { RouterLink } from '@angular/router';
 })
 export class CustomerCard {
   customer = input.required<Customer>();
-  statusChanged = output<{ id: number; status: CustomerStatus }>();
+  statusChanged = output<{ id: string; status: CustomerStatus }>();
 
   toggleStatus() {
     const customer = this.customer();

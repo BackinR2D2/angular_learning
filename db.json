@@ -1,0 +1,28 @@
+{
+  "customers": [
+    {
+      "id": "2",
+      "name": "Mihai Ionescu",
+      "email": "mihai.ionescu@example.com",
+      "company": "Blue River Software",
+      "status": "lead",
+      "createdAt": "2026-07-03"
+    },
+    {
+      "id": "3",
+      "name": "Elena Marin",
+      "email": "elena.marin@example.com",
+      "company": "Atlas Finance",
+      "status": "inactive",
+      "createdAt": "2026-07-05"
+    },
+    {
+      "name": "t123",
+      "email": "t@gmail.com",
+      "company": "1234",
+      "status": "active",
+      "id": "TNDUMJZTjKg"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

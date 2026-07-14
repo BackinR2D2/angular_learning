@@ -35,5 +35,14 @@
         </select>
     </label>
 
+    <label>
+        Created At
+        <input type="date" formControlName="createdAt">
+    </label>
+
+    @if(createdAt.invalid && createdAt.touched) {
+        <p>Created at is required</p>
+    }
+
     <button type="submit">Submit</button>
 </form>

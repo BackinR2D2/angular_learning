@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CustomerService } from '../../services/customer.service';
 import { map, switchMap } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
@@ -13,6 +13,7 @@ import { AsyncPipe } from '@angular/common';
 })
 export class CustomerDetailsPage implements OnInit {
   id = signal<string>('');
+  private router = inject(Router);
 
   ngOnInit(): void {
     this.route.paramMap.pipe(map((params) => params)).subscribe((param) => {
@@ -27,7 +28,15 @@ export class CustomerDetailsPage implements OnInit {
   // }
 
   customer$ = this.route.paramMap.pipe(
-    map((params) => Number(params.get('id'))),
-    switchMap((id) => this.customerService.getCustomerById(id)),
+    map((params) => params.get('id') ?? ''),
+    switchMap((id) => this.customerService.getCustomerById(id.toString())),
   );
+
+  handleDeleteCustomer() {
+    // console.log(this.id());
+    this.customerService.deleteCustomer(this.id()).subscribe((res) => {
+      alert(`Customer ${res?.name} has been deleted successfully.`);
+      this.router.navigate(['/customers']);
+    });
+  }
 }

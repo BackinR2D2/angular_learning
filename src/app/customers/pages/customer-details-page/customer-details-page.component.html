@@ -9,6 +9,12 @@
         <p>{{ customer.email }}</p>
         <p>Status: {{ customer.status }}</p>
         <p>Created at: {{ customer.createdAt }}</p>
+        <br>
+        <a [routerLink]="['/customers', customer.id, 'edit']">
+            Edit customer
+        </a>
+
+        <button (click)="handleDeleteCustomer()">Delete</button>
     </section>
 } @else {
     <p>Customer not found.</p>

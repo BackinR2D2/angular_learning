@@ -2,8 +2,10 @@ export type CustomerStatus = 'active' | 'inactive' | 'lead';
 
 export type CustomerStatusFilter = CustomerStatus | 'all';
 
+export type UpdateCustomerPayload = Partial<CreateCustomerPayload>;
+
 export type Customer = {
-  id: number;
+  id: string;
   name: string;
   email: string;
   company: string;
