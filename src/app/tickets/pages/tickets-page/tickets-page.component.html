@@ -45,6 +45,10 @@
             <dd>{{ ticket.createdAt }}</dd>
           </div>
         </dl>
+
+        <div>
+          <button (click)="deleteTicket(ticket.id)">Delete</button>          
+        </div>
       </article>
     } @empty {
       <p>No tickets yet.</p>

@@ -42,4 +42,20 @@ export class TicketsPage implements OnInit {
         },
       });
   }
+
+  deleteTicket(id: string) {
+    if (!id) {
+      return;
+    }
+    this.ticketService.handleDeleteTicket(id).subscribe({
+      next: (value) => {
+        // alert(`Deleted ticket ${value.id}`);
+        const updatedTickets = this.tickets().filter((ticket) => ticket.id !== value.id);
+        this.tickets.set(updatedTickets);
+      },
+      error: (err) => {
+        alert('Error occured');
+      },
+    });
+  }
 }

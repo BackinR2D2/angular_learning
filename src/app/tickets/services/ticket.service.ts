@@ -23,4 +23,8 @@ export class TicketService {
 
     return this.http.post<Ticket>(this.apiUrl, newTicket);
   }
+
+  handleDeleteTicket(id: string) {
+    return this.http.delete<Ticket>(`${this.apiUrl}/${id}`);
+  }
 }
