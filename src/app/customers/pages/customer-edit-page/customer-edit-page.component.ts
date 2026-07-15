@@ -1,10 +1,12 @@
-import { Component, inject, signal } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { map, switchMap, finalize } from 'rxjs';
-import { UpdateCustomerPayload } from '../../models/customer.model';
-import { CustomerService } from '../../services/customer.service';
+import { Component, computed, inject, signal } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { map } from 'rxjs';
+import { UpdateCustomerPayload } from '../../models/customer.model';
 import { CustomerForm } from '../../components/customer-form/customer-form.component';
+import { Store } from '@ngrx/store';
+import { CustomersActions } from '../../store/customers.actions';
+import { selectCustomersError, selectCustomersLoading } from '../../store/customers.selectors';
 
 @Component({
   selector: 'app-customer-edit-page',
@@ -14,38 +16,25 @@ import { CustomerForm } from '../../components/customer-form/customer-form.compo
 })
 export class CustomerEditPage {
   private route = inject(ActivatedRoute);
-  private router = inject(Router);
-  private customerService = inject(CustomerService);
+  private store = inject(Store);
 
-  saving = signal(false);
-  error = signal<string | null>(null);
+  private localError = signal<string | null>(null);
+  private requestError = this.store.selectSignal(selectCustomersError);
 
-  customer$ = this.route.paramMap.pipe(
-    map((params) => params.get('id') ?? ''),
-    switchMap((id) => this.customerService.getCustomerById(id)),
-  );
+  saving = this.store.selectSignal(selectCustomersLoading);
+  error = computed(() => this.localError() ?? this.requestError());
+
+  customer$ = this.route.data.pipe(map((data) => data['customer']));
 
   saveCustomer(payload: UpdateCustomerPayload) {
     const id = this.route.snapshot.paramMap.get('id');
 
     if (!id) {
-      this.error.set('Missing customer id.');
+      this.localError.set('Missing customer id.');
       return;
     }
 
-    this.saving.set(true);
-    this.error.set(null);
-
-    this.customerService
-      .updateCustomer(id, payload)
-      .pipe(finalize(() => this.saving.set(false)))
-      .subscribe({
-        next: (customer) => {
-          this.router.navigate(['/customers', customer.id]);
-        },
-        error: () => {
-          this.error.set('Could not update customer.');
-        },
-      });
+    this.localError.set(null);
+    this.store.dispatch(CustomersActions.updateCustomer({ id, payload }));
   }
 }

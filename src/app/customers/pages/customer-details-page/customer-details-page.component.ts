@@ -1,9 +1,10 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { CustomerService } from '../../services/customer.service';
-import { map, switchMap } from 'rxjs';
+import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
-// import { AsyncPipe } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { map } from 'rxjs';
+import { Store } from '@ngrx/store';
+import { CustomersActions } from '../../store/customers.actions';
 
 @Component({
   selector: 'app-customer-details-page',
@@ -12,31 +13,29 @@ import { AsyncPipe } from '@angular/common';
   styleUrl: './customer-details-page.component.scss',
 })
 export class CustomerDetailsPage implements OnInit {
+  private destroyRef = inject(DestroyRef);
+  private route = inject(ActivatedRoute);
+  private store = inject(Store);
+
   id = signal<string>('');
-  private router = inject(Router);
+
+  customer$ = this.route.data.pipe(map((data) => data['customer']));
 
   ngOnInit(): void {
-    this.route.paramMap.pipe(map((params) => params)).subscribe((param) => {
-      this.id.set(param.get('id') ?? '');
-    });
+    this.route.paramMap
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((params) => {
+        this.id.set(params.get('id') ?? '');
+      });
   }
-  private route = inject(ActivatedRoute);
-  private customerService = inject(CustomerService);
-
-  // log() {
-  //   console.log(this.id);
-  // }
-
-  customer$ = this.route.paramMap.pipe(
-    map((params) => params.get('id') ?? ''),
-    switchMap((id) => this.customerService.getCustomerById(id.toString())),
-  );
 
   handleDeleteCustomer() {
-    // console.log(this.id());
-    this.customerService.deleteCustomer(this.id()).subscribe((res) => {
-      alert(`Customer ${res?.name} has been deleted successfully.`);
-      this.router.navigate(['/customers']);
-    });
+    const id = this.id();
+
+    if (!id) {
+      return;
+    }
+
+    this.store.dispatch(CustomersActions.deleteCustomer({ id }));
   }
 }

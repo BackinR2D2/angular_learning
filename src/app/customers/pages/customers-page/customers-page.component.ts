@@ -3,7 +3,6 @@ import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { CustomerCard } from '../../components/customer-card/customer-card.component';
 import { CustomerStatus, CustomerStatusFilter } from '../../models/customer.model';
-import { CustomerService } from '../../services/customer.service';
 import { CustomersActions } from '../../store/customers.actions';
 import {
   selectCustomersError,
@@ -24,7 +23,6 @@ import {
 export class CustomersPage implements OnInit {
   private router = inject(Router);
   private store = inject(Store);
-  private customerSerivce = inject(CustomerService);
 
   // ---------------------------------------------------------------------------
   // Varianta curenta: NgRx Store
@@ -48,23 +46,8 @@ export class CustomersPage implements OnInit {
   }
 
   loadCustomers() {
-    // Pas intermediar inainte de NgRx Effects:
-    // componenta inca apeleaza service-ul, dar nu mai tine rezultatul local.
-    // Rezultatul ajunge in Store prin actions, iar UI-ul citeste prin selectors.
+    // Componenta trimite intentia, iar effect-ul face request-ul HTTP.
     this.store.dispatch(CustomersActions.loadCustomers());
-
-    this.customerSerivce.getCustomers().subscribe({
-      next: (customers) => {
-        this.store.dispatch(CustomersActions.loadCustomersSuccess({ customers }));
-      },
-      error: () => {
-        this.store.dispatch(
-          CustomersActions.loadCustomersFailure({
-            error: 'Could not load customers.',
-          }),
-        );
-      },
-    });
   }
 
   setSearchTerm(value: string) {
@@ -80,18 +63,7 @@ export class CustomersPage implements OnInit {
   }
 
   updateCustomerStatus(event: { id: string; status: CustomerStatus }) {
-    this.customerSerivce.updateCustomerStatus(event.id, event.status).subscribe({
-      next: () => {
-        this.store.dispatch(CustomersActions.updateCustomerStatusSuccess(event));
-      },
-      error: () => {
-        this.store.dispatch(
-          CustomersActions.loadCustomersFailure({
-            error: 'Could not update customer status.',
-          }),
-        );
-      },
-    });
+    this.store.dispatch(CustomersActions.updateCustomerStatus(event));
   }
 
   redirectToNewCustomerPage() {

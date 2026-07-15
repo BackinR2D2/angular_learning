@@ -1,9 +1,16 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
-import { customersFeatureKey, CustomersState } from './custoners.reducer';
+import { customersAdapter, customersFeatureKey, CustomersState } from './customers.reducer';
 
 export const selectCustomersState = createFeatureSelector<CustomersState>(customersFeatureKey);
 
-export const selectAllCustomers = createSelector(selectCustomersState, (state) => state.customers);
+const { selectAll, selectEntities, selectTotal } = customersAdapter.getSelectors();
+
+export const selectAllCustomers = createSelector(selectCustomersState, selectAll);
+
+export const selectCustomerEntities = createSelector(selectCustomersState, selectEntities);
+
+export const selectCustomerById = (id: string) =>
+  createSelector(selectCustomerEntities, (entities) => entities[id]);
 
 export const selectSelectedStatus = createSelector(
   selectCustomersState,
@@ -39,10 +46,7 @@ export const selectFilteredCustomers = createSelector(
   },
 );
 
-export const selectTotalCustomers = createSelector(
-  selectAllCustomers,
-  (customers) => customers.length,
-);
+export const selectTotalCustomers = createSelector(selectCustomersState, selectTotal);
 
 export const selectFilteredCustomersCount = createSelector(
   selectFilteredCustomers,

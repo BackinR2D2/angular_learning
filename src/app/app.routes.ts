@@ -1,8 +1,4 @@
 import { Routes } from '@angular/router';
-import { CustomersPage } from './customers/pages/customers-page/customers-page.component';
-import { CustomerDetailsPage } from './customers/pages/customer-details-page/customer-details-page.component';
-import { CustomerCreatePage } from './customers/pages/customer-create-page/customer-create-page.component';
-import { CustomerEditPage } from './customers/pages/customer-edit-page/customer-edit-page.component';
 
 export const routes: Routes = [
   {
@@ -12,18 +8,10 @@ export const routes: Routes = [
   },
   {
     path: 'customers',
-    component: CustomersPage,
+    loadChildren: () => import('./customers/customers.routes').then((m) => m.CUSTOMERS_ROUTES),
   },
   {
-    path: 'customers/new',
-    component: CustomerCreatePage,
-  },
-  {
-    path: 'customers/:id/edit',
-    component: CustomerEditPage,
-  },
-  {
-    path: 'customers/:id',
-    component: CustomerDetailsPage,
+    path: 'tickets',
+    loadChildren: () => import('./tickets/tickets.routes').then((m) => m.TICKETS_ROUTES),
   },
 ];

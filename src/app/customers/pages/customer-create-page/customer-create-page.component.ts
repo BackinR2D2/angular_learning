@@ -1,9 +1,10 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CustomerForm } from '../../components/customer-form/customer-form.component';
-import { Router, RouterLink } from '@angular/router';
-import { CustomerService } from '../../services/customer.service';
+import { RouterLink } from '@angular/router';
 import { CreateCustomerPayload } from '../../models/customer.model';
-import { finalize } from 'rxjs';
+import { Store } from '@ngrx/store';
+import { CustomersActions } from '../../store/customers.actions';
+import { selectCustomersError, selectCustomersLoading } from '../../store/customers.selectors';
 
 @Component({
   selector: 'app-customer-create-page',
@@ -12,26 +13,12 @@ import { finalize } from 'rxjs';
   styleUrl: './customer-create-page.component.scss',
 })
 export class CustomerCreatePage {
-  private customerService = inject(CustomerService);
-  private router = inject(Router);
+  private store = inject(Store);
 
-  saving = signal<boolean>(false);
-  error = signal<string | null>(null);
+  saving = this.store.selectSignal(selectCustomersLoading);
+  error = this.store.selectSignal(selectCustomersError);
 
   createCustomer(payload: CreateCustomerPayload) {
-    this.saving.set(true);
-    this.error.set(null);
-
-    this.customerService
-      .createCustomer(payload)
-      .pipe(finalize(() => this.saving.set(false)))
-      .subscribe({
-        next: (customer) => {
-          this.router.navigate(['/customers', customer.id]);
-        },
-        error: (error) => {
-          this.error.set('Error');
-        },
-      });
+    this.store.dispatch(CustomersActions.createCustomer({ payload }));
   }
 }

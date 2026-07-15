@@ -1,0 +1,53 @@
+<section class="tickets-header">
+  <div>
+    <h1>Tickets</h1>
+    <p>{{ openTicketsCount() }} open tickets from {{ tickets().length }} total.</p>
+  </div>
+
+  <a routerLink="/tickets/new">New ticket</a>
+</section>
+
+@if (loading()) {
+  <p>Loading tickets...</p>
+}
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+@if (!loading() && !error()) {
+  <section class="tickets-list">
+    @for (ticket of tickets(); track ticket.id) {
+      <article class="ticket-card">
+        <div>
+          <h2>{{ ticket.title }}</h2>
+          <p>{{ ticket.description }}</p>
+        </div>
+
+        <dl>
+          <div>
+            <dt>Customer</dt>
+            <dd>{{ ticket.customerName }}</dd>
+          </div>
+
+          <div>
+            <dt>Status</dt>
+            <dd>{{ ticket.status }}</dd>
+          </div>
+
+          <div>
+            <dt>Priority</dt>
+            <dd>{{ ticket.priority | ticketPriorityLabel }}</dd>
+          </div>
+
+          <div>
+            <dt>Created</dt>
+            <dd>{{ ticket.createdAt }}</dd>
+          </div>
+        </dl>
+      </article>
+    } @empty {
+      <p>No tickets yet.</p>
+    }
+  </section>
+}

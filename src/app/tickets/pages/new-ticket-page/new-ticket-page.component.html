@@ -1,0 +1,61 @@
+<a routerLink="/tickets">Back to tickets</a>
+
+<section>
+  <h1>New ticket</h1>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <form [formGroup]="ticketForm" (ngSubmit)="onSubmit()">
+    <div class="form-actions">
+      <button type="button" class="secondary-button" [disabled]="saving()" (click)="fillExample()">
+        Fill example
+      </button>
+
+      <button type="button" class="secondary-button" [disabled]="saving()" (click)="resetForm()">
+        Reset
+      </button>
+    </div>
+
+    <label>
+      Title
+      <input type="text" formControlName="title" />
+    </label>
+
+    @if (title.touched && title.invalid) {
+      <p class="field-error">Title must have at least 3 characters.</p>
+    }
+
+    <label>
+      Customer name
+      <input type="text" formControlName="customerName" />
+    </label>
+
+    @if (customerName.touched && customerName.invalid) {
+      <p class="field-error">Customer name is required.</p>
+    }
+
+    <label>
+      Priority
+      <select formControlName="priority">
+        @for (priority of priorities; track priority) {
+          <option [value]="priority">{{ priority }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Description
+      <textarea rows="5" formControlName="description"></textarea>
+    </label>
+
+    @if (description.touched && description.invalid) {
+      <p class="field-error">Description must have at least 10 characters.</p>
+    }
+
+    <button type="submit" [disabled]="saving() || ticketForm.invalid">
+      {{ saving() ? 'Saving...' : 'Create ticket' }}
+    </button>
+  </form>
+</section>

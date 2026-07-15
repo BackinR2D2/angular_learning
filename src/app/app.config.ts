@@ -7,10 +7,7 @@ import { authInterceptor } from './core/interceptors/auth.interceptor';
 import { httpLoggerInterceptor } from './core/interceptors/http-logger.interceptor';
 import { httpErrorInterceptor } from './core/interceptors/http-error.interceptor';
 import { provideStore } from '@ngrx/store';
-import { customersFeatureKey, customersReducer } from './customers/store/custoners.reducer';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
-import { provideEffects } from '@ngrx/effects';
-import { CustomersEffects } from './customers/store/customers.effects';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -19,10 +16,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(
       withInterceptors([authInterceptor, httpLoggerInterceptor, httpErrorInterceptor]),
     ),
-    provideStore({
-      [customersFeatureKey]: customersReducer,
-    }),
-    provideEffects(CustomersEffects),
+    provideStore(),
     provideStoreDevtools({
       maxAge: 25,
       logOnly: false,

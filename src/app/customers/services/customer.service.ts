@@ -1,5 +1,4 @@
 import { inject, Injectable } from '@angular/core';
-import { delay, Observable, of } from 'rxjs';
 import {
   CreateCustomerPayload,
   Customer,
@@ -7,13 +6,14 @@ import {
   UpdateCustomerPayload,
 } from '../models/customer.model';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class CustomerService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3000/customers';
+  private apiUrl = `${environment.apiUrl}/customers`;
   private customers: Customer[] = [
     {
       id: '1',

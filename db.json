@@ -24,5 +24,25 @@
       "id": "TNDUMJZTjKg"
     }
   ],
+  "tickets": [
+    {
+      "id": "1",
+      "title": "Cannot access customer portal",
+      "description": "The customer reports that the portal login page keeps refreshing.",
+      "customerName": "Mihai Ionescu",
+      "status": "open",
+      "priority": "high",
+      "createdAt": "2026-07-12"
+    },
+    {
+      "id": "2",
+      "title": "Update billing contact",
+      "description": "The billing contact should be changed before the next invoice is issued.",
+      "customerName": "Elena Marin",
+      "status": "in-progress",
+      "priority": "medium",
+      "createdAt": "2026-07-13"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

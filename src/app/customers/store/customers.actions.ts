@@ -1,5 +1,11 @@
 import { createActionGroup, emptyProps, props } from '@ngrx/store';
-import { Customer, CustomerStatus, CustomerStatusFilter } from '../models/customer.model';
+import {
+  CreateCustomerPayload,
+  Customer,
+  CustomerStatus,
+  CustomerStatusFilter,
+  UpdateCustomerPayload,
+} from '../models/customer.model';
 
 export const CustomersActions = createActionGroup({
   source: 'Customers',
@@ -11,9 +17,20 @@ export const CustomersActions = createActionGroup({
     'Set Status Filter': props<{ status: CustomerStatusFilter }>(),
     'Set Search Term': props<{ searchTerm: string }>(),
 
-    'Update Customer Status Success': props<{
-      id: string;
-      status: CustomerStatus;
-    }>(),
+    'Create Customer': props<{ payload: CreateCustomerPayload }>(),
+    'Create Customer Success': props<{ customer: Customer }>(),
+    'Create Customer Failure': props<{ error: string }>(),
+
+    'Update Customer': props<{ id: string; payload: UpdateCustomerPayload }>(),
+    'Update Customer Success': props<{ customer: Customer }>(),
+    'Update Customer Failure': props<{ error: string }>(),
+
+    'Update Customer Status': props<{ id: string; status: CustomerStatus }>(),
+    'Update Customer Status Success': props<{ customer: Customer }>(),
+    'Update Customer Status Failure': props<{ error: string }>(),
+
+    'Delete Customer': props<{ id: string }>(),
+    'Delete Customer Success': props<{ id: string }>(),
+    'Delete Customer Failure': props<{ error: string }>(),
   },
 });
